@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Clothings</title>
+<section class="search-section">
+
+<input type="text" id="searchBox" placeholder="🔍 Search T-Shirts & Shirts">
+
+<select id="categoryFilter">
+
+<option value="all">All Products</option>
+
+<option value="tshirt">T-Shirts</option>
+
+<option value="shirt">Shirts</option>
+
+</select>
+
+</section>
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:black;
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#00ffd5;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+}
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(45deg,#000,#222);
+padding:20px;
+}
+
+.hero h1{
+font-size:45px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:18px;
+color:#ccc;
+margin-bottom:25px;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:#00ffd5;
+cursor:pointer;
+font-weight:bold;
+}
+
+.products{
+padding:40px 20px;
+}
+
+.products h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.card{
+background:#222;
+padding:15px;
+border-radius:15px;
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.price{
+color:#00ffd5;
+font-size:20px;
+}
+
+.buy{
+margin-top:10px;
+width:100%;
+}
+
+footer{
+background:black;
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+.search-section{
+padding:25px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+background:#181818;
+}
+
+.search-section input{
+width:260px;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+outline:none;
+}
+
+.search-section select{
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+outline:none;
+}
+.about,
+.contact{
+padding:40px 20px;
+text-align:center;
+background:#181818;
+margin-top:20px;
+}
+
+.about h2,
+.contact h2{
+color:#00ffd5;
+margin-bottom:15px;
+font-size:32px;
+}
+
+.about p,
+.contact p{
+font-size:18px;
+line-height:1.8;
+color:#ddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Hero Clothings
+</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">T-Shirts</a>
+<a href="#">Shirts</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>WELCOME TO HERO CLOTHINGS</h1>
+
+<p>Premium T-Shirts & Shirts | All Over India</p>
+
+<button>SHOP NOW</button>
+
+</section>
+
+<section class="products">
+
+<h2>Featured Products</h2>
+
+<div class="grid">
+
+<div class="card" data-category="tshirt">
+<img src="https://picsum.photos/300/350?1">
+<h3>Black Hero T-Shirt</h3>
+<div class="price">₹499</div>
+<button class="buy">Buy Now</button>
+</div>
+
+<div class="card" data-category="tshirt">
+<img src="https://picsum.photos/300/350?2">
+<h3>Oversized White Tee</h3>
+<div class="price">₹599</div>
+<button class="buy">Buy Now</button>
+</div>
+
+<div class="card" data-category="shirt">
+<img src="https://picsum.photos/300/350?3">
+<h3>Casual Shirt</h3>
+<div class="price">₹799</div>
+<button class="buy">Buy Now</button>
+</div>
+
+</div>
+
+</section>
+<section class="about">
+
+<h2>About Hero Clothings</h2>
+
+<p>
+Hero Clothings is an Indian clothing brand offering premium quality
+T-Shirts, Oversized Tees and Stylish Shirts at affordable prices.
+We deliver products all over India with fast shipping and trusted quality.
+</p>
+
+</section>
+
+<section class="contact">
+
+<h2>Contact Us</h2>
+
+<p>📞 +91 9876543210</p>
+
+<p>📧 heroclothings@gmail.com</p>
+
+<p>📍 Bengaluru, Karnataka, India</p>
+</section>
+<footer>
+
+© 2026 Hero Clothings
+
+</footer>
+
+<script>
+const searchBox = document.getElementById("searchBox");
+const categoryFilter = document.getElementById("categoryFilter");
+const cards = document.querySelectorAll(".card");
+
+function filterProducts() {
+    const search = searchBox.value.toLowerCase();
+    const category = categoryFilter.value;
+
+    cards.forEach(card => {
+        const name = card.querySelector("h3").innerText.toLowerCase();
+        const type = card.dataset.category;
+
+        const matchSearch = name.includes(search);
+        const matchCategory = category === "all" || type === category;
+
+        card.style.display = (matchSearch && matchCategory) ? "block" : "none";
+    });
+}
+
+searchBox.addEventListener("keyup", filterProducts);
+categoryFilter.addEventListener("change", filterProducts);
+</script>
+
+</body>
+</html>
